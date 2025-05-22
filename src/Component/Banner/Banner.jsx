@@ -1,11 +1,97 @@
 import React from 'react';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { A11y, Autoplay, Navigation, Pagination, Scrollbar } from 'swiper/modules';
+import 'swiper/css';
+import 'swiper/css/navigation';
+import 'swiper/css/pagination';
+import 'swiper/css/scrollbar';
 
 const Banner = () => {
-    return (
-        <div className='my-10'>
-            this is from Banner
-        </div>
-    );
+  return (
+    <div className="my-10 w-[90%] mx-auto">
+      <Swiper
+        modules={[Navigation, Pagination, A11y, Autoplay, Scrollbar]}
+        navigation
+        pagination={{ clickable: true }}
+        spaceBetween={20}
+        centeredSlides={true}
+        loop={true}
+        autoplay={{
+          delay: 4000,
+          disableOnInteraction: false,
+        }}
+        breakpoints={{
+          320: { slidesPerView: 1 },
+          768: { slidesPerView: 1 },
+          1024: { slidesPerView: 2 },
+        }}
+      >
+        {/* Slide 1 */}
+        <SwiperSlide>
+          <div className="slide-content relative rounded-xl overflow-hidden shadow-md">
+            <img
+              src="https://i.ibb.co/XxpY1K0T/2148422181.jpg"
+              alt="Slide 1"
+              className="w-full object-cover rounded-xl"
+            />
+            <div className="absolute inset-0 bg-black/50  flex items-center justify-center rounded-xl">
+              <h2 className="text-white text-xl md:text-2xl font-semibold text-center px-4">
+                Where Do You Draw the Line Between a Job and a Hobby?
+              </h2>
+            </div>
+          </div>
+        </SwiperSlide>
+
+        {/* Slide 2 */}
+        <SwiperSlide>
+          <div className="slide-content relative rounded-xl overflow-hidden shadow-md">
+            <img
+              src="https://i.ibb.co/qY2q6pZR/2148422221.jpg"
+              alt="Slide 2"
+              className="w-full object-cover rounded-xl"
+            />
+            <div className="absolute inset-0 bg-black/50  flex items-center justify-center rounded-xl">
+              <h2 className="text-white text-xl md:text-2xl font-semibold text-center px-4">
+                Finding Passion in Your Daily Grind
+              </h2>
+            </div>
+          </div>
+        </SwiperSlide>
+
+        {/* Slide 3 */}
+        <SwiperSlide>
+          <div className="slide-content relative rounded-xl overflow-hidden shadow-md">
+            <img
+              src="https://i.ibb.co/S7ccFpjq/1480.jpg"
+              alt="Slide 3"
+              className="w-full  object-cover rounded-xl"
+            />
+            <div className="absolute inset-0 bg-black/50  flex items-center justify-center rounded-xl">
+              <h2 className="text-white text-xl md:text-2xl font-semibold text-center px-4">
+                Turn Your Hobby Into Something More
+              </h2>
+            </div>
+          </div>
+        </SwiperSlide>
+
+        {/* Slide 4 */}
+        <SwiperSlide>
+          <div className="slide-content relative rounded-xl overflow-hidden shadow-md">
+            <img
+              src="https://i.ibb.co/FkKdvBZc/2149726719.jpg"
+              alt="Slide 4"
+              className="w-full  object-cover rounded-xl"
+            />
+            <div className="absolute inset-0 bg-black/50 flex items-center justify-center rounded-xl">
+              <h2 className="text-white text-xl md:text-2xl font-semibold text-center px-4">
+                Creative Balance: Work Meets Hobby
+              </h2>
+            </div>
+          </div>
+        </SwiperSlide>
+      </Swiper>
+    </div>
+  );
 };
 
 export default Banner;
