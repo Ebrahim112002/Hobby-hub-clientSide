@@ -4,9 +4,9 @@ import {
 } from "react-router";
 import Root from "../Root/Root";
 import Home from "../Home/Home";
-import Allgroups from "../Groups/Allgroups";
-import CreateGroups from "../Groups/CreateGroups";
-import MyGroup from "../Groups/MyGroup";
+import Allgroups from "../Groups/Groupsection/Allgroups";
+import CreateGroups from "../Groups/Groupsection/CreateGroups";
+import MyGroup from "../Groups/Groupsection/MyGroup";
 import Login from "../User/Login";
 import Register from "../User/Register";
  export const router = createBrowserRouter([
@@ -17,10 +17,12 @@ import Register from "../User/Register";
             {
                 index:true,
                 path:"/",
+                loader: ()=>fetch('http://localhost:3000/group'),
                 Component:Home
             },
             {
                 path:"allgroup",
+                loader: ()=>fetch('http://localhost:3000/group'),
                 Component:Allgroups
             },
             {

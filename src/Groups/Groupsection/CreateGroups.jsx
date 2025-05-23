@@ -1,11 +1,43 @@
 import React from 'react';
+import Swal from 'sweetalert2';
 
 const CreateGroups = () => {
 
 
+const handleCreatingGroup =e=>{
+    e.preventDefault();
+
+    const form = e.target;
+
+    const formData = new FormData(form);
+    const groupData = Object.fromEntries(formData.entries());
+    console.log(groupData)
 
 
-    
+    // send group data to the db
+    fetch('http://localhost:3000/group',{
+        method:'POST',
+        headers:{
+            'content-type':'application/json'
+        },
+        body:JSON.stringify(groupData)
+    })
+    .then(res =>res.json())
+    .then(data=>{
+        if(data.insertedId){
+            Swal.fire({
+  title: "Group Create SuccessFully!",
+  icon: "success",
+  draggable: true
+});
+
+        }
+        form.reset();
+    })
+
+}
+
+
   return (
     <div
       className="bg-cover bg-center relative "
@@ -21,10 +53,11 @@ const CreateGroups = () => {
         <div className="w-full max-w-3xl bg-[#1E293B] bg-opacity-90 p-8 rounded-2xl shadow-lg text-[#F1F5F9]">
           <h2 className="text-2xl font-semibold mb-6 text-center">Create a Hobby Group</h2>
 
-          <form className="space-y-5">
+          <form className="space-y-5" onSubmit={handleCreatingGroup}>
             <div>
               <label className="block mb-2">Group Name</label>
               <input
+              name='name'
                 type="text"
                 className="w-full p-2 rounded bg-[#0F172A] text-[#F1F5F9] border border-gray-600 focus:outline-none focus:ring-2 focus:ring-[#3B82F6]"
               />
@@ -32,11 +65,12 @@ const CreateGroups = () => {
 
             <div>
               <label className="block mb-2">Hobby Category</label>
-              <select className="w-full p-2 rounded bg-[#0F172A] text-[#F1F5F9] border border-gray-600 focus:outline-none focus:ring-2 focus:ring-[#3B82F6]">
+              <select name='category' className="w-full p-2 rounded bg-[#0F172A] text-[#F1F5F9] border border-gray-600 focus:outline-none focus:ring-2 focus:ring-[#3B82F6]">
                 <option value="">Select Category</option>
                 <option>Drawing & Painting</option>
                 <option>Photography</option>
                 <option>Video Gaming</option>
+                <option>Music</option>
                 <option>Fishing</option>
                 <option>Running</option>
                 <option>Cooking</option>
@@ -48,14 +82,16 @@ const CreateGroups = () => {
             <div>
               <label className="block mb-2">Description</label>
               <textarea
+              name='description'
                 rows="4"
                 className="w-full p-2 rounded bg-[#0F172A] text-[#F1F5F9] border border-gray-600 focus:outline-none focus:ring-2 focus:ring-[#3B82F6]"
               ></textarea>
             </div>
 
             <div>
-              <label className="block mb-2">Meeting Location</label>
+              <label  className="block mb-2">Meeting Location</label>
               <input
+              name='location'
                 type="text"
                 className="w-full p-2 rounded bg-[#0F172A] text-[#F1F5F9] border border-gray-600 focus:outline-none focus:ring-2 focus:ring-[#3B82F6]"
               />
@@ -64,6 +100,7 @@ const CreateGroups = () => {
             <div>
               <label className="block mb-2">Max Members</label>
               <input
+              name='maxnum'
                 type="number"
                 className="w-full p-2 rounded bg-[#0F172A] text-[#F1F5F9] border border-gray-600 focus:outline-none focus:ring-2 focus:ring-[#3B82F6]"
               />
@@ -72,6 +109,7 @@ const CreateGroups = () => {
             <div>
               <label className="block mb-2">Start Date</label>
               <input
+              name='startDate'
                 type="date"
                 className="w-full p-2 rounded bg-[#0F172A] text-[#F1F5F9] border border-gray-600 focus:outline-none focus:ring-2 focus:ring-[#3B82F6]"
               />
@@ -80,6 +118,7 @@ const CreateGroups = () => {
             <div>
               <label className="block mb-2">Deadline</label>
               <input
+              name='deadline'
                 type="date"
                 className="w-full p-2 rounded bg-[#0F172A] text-[#F1F5F9] border border-gray-600 focus:outline-none focus:ring-2 focus:ring-[#3B82F6]"
               />
@@ -88,7 +127,8 @@ const CreateGroups = () => {
             <div>
               <label className="block mb-2">Image URL</label>
               <input
-                type="url"
+              name='photo'
+                type="text"
                 className="w-full p-2 rounded bg-[#0F172A] text-[#F1F5F9] border border-gray-600 focus:outline-none focus:ring-2 focus:ring-[#3B82F6]"
               />
             </div>
@@ -113,7 +153,7 @@ const CreateGroups = () => {
               type="submit"
               className="w-full py-2 mt-4 bg-[#3B82F6] hover:bg-[#2563EB] text-white rounded font-semibold"
             >
-              Create
+              Create Group
             </button>
           </form>
         </div>
