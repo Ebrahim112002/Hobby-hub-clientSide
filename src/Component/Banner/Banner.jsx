@@ -28,64 +28,80 @@ const Banner = () => {
       >
         {/* Slide 1 */}
         <SwiperSlide>
-          <div className="slide-content relative rounded-xl overflow-hidden shadow-md">
+          <div className="swiper-slide slide-content relative rounded-xl overflow-hidden shadow-md">
             <img
               src="https://i.ibb.co/XxpY1K0T/2148422181.jpg"
               alt="Slide 1"
               className="w-full object-cover rounded-xl"
             />
-            <div className="absolute inset-0 bg-black/50  flex items-center justify-center rounded-xl">
+            <div className="absolute inset-0 bg-black/50  flex flex-col items-center justify-center rounded-xl">
               <h2 className="text-white text-xl md:text-2xl font-semibold text-center px-4">
                 Where Do You Draw the Line Between a Job and a Hobby?
               </h2>
+              <p className="text-white text-sm md:text-base mt-2 text-center max-w-md px-4">
+                Explore how your passion can shape your path — and how blurring the lines between work and hobby can lead to a more fulfilling life.
+              </p>
+
             </div>
           </div>
         </SwiperSlide>
 
         {/* Slide 2 */}
         <SwiperSlide>
-          <div className="slide-content relative rounded-xl overflow-hidden shadow-md">
+          <div className="swiper-slide slide-content relative rounded-xl overflow-hidden shadow-md">
             <img
               src="https://i.ibb.co/qY2q6pZR/2148422221.jpg"
               alt="Slide 2"
               className="w-full object-cover rounded-xl"
             />
-            <div className="absolute inset-0 bg-black/50  flex items-center justify-center rounded-xl">
+            <div className="absolute inset-0 bg-black/50  flex flex-col items-center justify-center rounded-xl">
               <h2 className="text-white text-xl md:text-2xl font-semibold text-center px-4">
                 Finding Passion in Your Daily Grind
               </h2>
+              <p className="text-white text-sm md:text-base mt-2 text-center max-w-md px-4">
+                Discover inspiration in the everyday. Even your daily grind can become a source of purpose when passion finds a place in your routine.
+              </p>
+
             </div>
           </div>
         </SwiperSlide>
 
         {/* Slide 3 */}
         <SwiperSlide>
-          <div className="slide-content relative rounded-xl overflow-hidden shadow-md">
+          <div className="swiper-slide slide-content relative rounded-xl overflow-hidden shadow-md">
             <img
               src="https://i.ibb.co/S7ccFpjq/1480.jpg"
               alt="Slide 3"
               className="w-full  object-cover rounded-xl"
             />
-            <div className="absolute inset-0 bg-black/50  flex items-center justify-center rounded-xl">
+            <div className="absolute inset-0 bg-black/50  flex flex-col items-center justify-center rounded-xl">
               <h2 className="text-white text-xl md:text-2xl font-semibold text-center px-4">
                 Turn Your Hobby Into Something More
               </h2>
+              <p className="text-white text-sm md:text-base mt-2 text-center max-w-md px-4">
+                Your hobby has potential. Learn how to turn small sparks of interest into something meaningful, whether personal or professional.
+              </p>
+
             </div>
           </div>
         </SwiperSlide>
 
         {/* Slide 4 */}
         <SwiperSlide>
-          <div className="slide-content relative rounded-xl overflow-hidden shadow-md">
+          <div className="swiper-slide slide-content relative rounded-xl overflow-hidden shadow-md">
             <img
               src="https://i.ibb.co/FkKdvBZc/2149726719.jpg"
               alt="Slide 4"
               className="w-full  object-cover rounded-xl"
             />
-            <div className="absolute inset-0 bg-black/50 flex items-center justify-center rounded-xl">
+            <div className="absolute inset-0 bg-black/50 flex flex-col items-center justify-center rounded-xl">
               <h2 className="text-white text-xl md:text-2xl font-semibold text-center px-4">
                 Creative Balance: Work Meets Hobby
               </h2>
+              <p className="text-white text-sm md:text-base mt-2 text-center max-w-md px-4">
+                Balance is possible. See how creatives are merging work with their hobbies to build lives that reflect both purpose and passion.
+              </p>
+
             </div>
           </div>
         </SwiperSlide>

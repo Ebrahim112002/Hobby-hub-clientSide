@@ -1,8 +1,9 @@
 import React from 'react';
-import { NavLink, useLocation } from 'react-router';
+import { NavLink, useLocation, useNavigate } from 'react-router';
 
 const Navbar = () => {
   const location = useLocation();
+  const navigate = useNavigate();
 
   const getActive = (path) => {
     return location.pathname === path
@@ -58,7 +59,7 @@ const Navbar = () => {
         </div>
 
         <div className="navbar-end">
-          <button className="btn btn-lg border-none bg-[#9DA0DF] hover:bg-[#EDEBFD] rounded-2xl px-8">
+          <button onClick={()=>{ navigate('/login')}} className="btn btn-lg border-none bg-[#9DA0DF] hover:bg-[#EDEBFD] rounded-2xl px-8">
             Log-in
           </button>
         </div>
