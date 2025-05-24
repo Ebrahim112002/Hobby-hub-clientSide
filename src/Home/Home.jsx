@@ -3,7 +3,7 @@ import Banner from '../Component/Banner/Banner';
 import Viewgroup from '../Groups/Viewgroups/Viewgroup';
 import HowItWork from '../Component/Static/HowItWork';
 import Tesmonial from '../Component/Static/Tesmonial';
-import { useLoaderData } from 'react-router';
+
 
 const Home = () => {
     
