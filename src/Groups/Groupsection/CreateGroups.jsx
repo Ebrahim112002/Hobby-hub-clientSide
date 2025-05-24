@@ -138,6 +138,7 @@ const handleCreatingGroup =e=>{
             <div>
               <label className="block mb-2">User Name</label>
               <input
+              name='UserName'
               value={user?.displayName || ''}
                 type="text"
                 className="w-full p-2 rounded bg-gray-700 text-gray-400 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-[#3B82F6]"
@@ -147,6 +148,7 @@ const handleCreatingGroup =e=>{
             <div>
               <label className="block mb-2">User Email</label>
               <input
+              name='email'
                  value={user?.email || ''}
                 type="email"
                 className="w-full p-2 rounded bg-gray-700 text-gray-400 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-[#3B82F6]"
