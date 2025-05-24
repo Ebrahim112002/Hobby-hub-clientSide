@@ -10,8 +10,8 @@ const Groupcard = ({ group }) => {
 
   const [joined, setJoined] = useState(false);
 
-  const handleDelete = () => {
-    // Placeholder for delete function
+  const handleDelete = (_id) => {
+   console.log(_id)
   };
 
   const handleJoin = () => {
@@ -86,13 +86,13 @@ const Groupcard = ({ group }) => {
                 View Details
               </button>
               <button
-                className="btn btn-md w-full md:flex-1 bg-blue-500 hover:bg-blue-600 text-black font-semibold rounded-3xl py-3 text-lg"
+                className="btn btn-md  bg-blue-500 hover:bg-blue-600 text-black font-semibold rounded-3xl py-3 text-lg"
               >
                 Update
               </button>
               <button
                 onClick={() => handleDelete(_id)}
-                className="btn btn-md w-full md:flex-1 bg-red-400 hover:bg-red-500 text-white font-semibold rounded-3xl py-3 text-lg"
+                className="btn btn-md  bg-red-400 hover:bg-red-500 text-white font-semibold rounded-3xl py-3 text-lg"
               >
                 Delete
               </button>
