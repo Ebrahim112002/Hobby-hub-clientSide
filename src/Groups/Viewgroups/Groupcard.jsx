@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router';
 import Swal from 'sweetalert2';
 
-const Groupcard = ({ group }) => {
+const Groupcard = ({ group, groupdata,setGroupdata}) => {
   const { _id, name, category, description, photo, deadline } = group;
 
   const deadlineDate = new Date(deadline);
@@ -11,7 +12,35 @@ const Groupcard = ({ group }) => {
   const [joined, setJoined] = useState(false);
 
   const handleDelete = (_id) => {
-   console.log(_id)
+    console.log(_id)
+    Swal.fire({
+      title: "Are you sure?",
+      text: "You won't be able to revert this!",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#3085d6",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Yes, delete it!"
+    }).then((result) => {
+      console.log(result.isConfirmed)
+      if (result.isConfirmed) {
+        fetch(`http://localhost:3000/group/${_id}`, {
+          method: 'DELETE'
+        }).then(res => res.json()).then(data => {
+          if (data.deletedCount) {
+            Swal.fire({
+              title: "Deleted!",
+              text: "Your file has been deleted.",
+              icon: "success"
+            });
+            // remove the group data delete
+            const remainnigGroup = groupdata.filter(grp =>grp._id !== _id)
+            setGroupdata(remainnigGroup)
+          }
+        })
+
+      }
+    });
   };
 
   const handleJoin = () => {
@@ -62,34 +91,37 @@ const Groupcard = ({ group }) => {
             {/* Join Now / Joined Button */}
             <button
               onClick={handleJoin}
-              className={`btn btn-md w-full max-w-md rounded-3xl font-semibold text-lg py-3 transition-all duration-200 ${
-                isPastDeadline
+              className={`btn btn-md w-full max-w-md rounded-3xl font-semibold text-lg py-3 transition-all duration-200 ${isPastDeadline
                   ? 'bg-gray-500 cursor-not-allowed text-white'
                   : joined
-                  ? 'bg-green-500 hover:bg-green-600 text-white'
-                  : 'bg-[#9DA0DF] hover:bg-[#7F82C2] text-white'
-              }`}
+                    ? 'bg-green-500 hover:bg-green-600 text-white'
+                    : 'bg-[#9DA0DF] hover:bg-[#7F82C2] text-white'
+                }`}
               disabled={isPastDeadline}
             >
               {isPastDeadline
                 ? 'Deadline Passed'
                 : joined
-                ? 'Joined (Click to Leave)'
-                : 'Join Now'}
+                  ? 'Joined (Click to Leave)'
+                  : 'Join Now'}
             </button>
 
             {/* Buttons group: stack on small, row on md+ */}
             <div className="flex flex-col md:flex-row gap-4 justify-center w-full max-w-md">
+             <Link to={`/groupdetails/${_id}`}>
               <button
                 className="btn btn-md  bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-3xl py-3 text-lg"
               >
                 View Details
               </button>
+             </Link>
+             <Link to={`/Updatedetails/${_id}`}>
               <button
                 className="btn btn-md  bg-blue-500 hover:bg-blue-600 text-black font-semibold rounded-3xl py-3 text-lg"
               >
                 Update
               </button>
+             </Link>
               <button
                 onClick={() => handleDelete(_id)}
                 className="btn btn-md  bg-red-400 hover:bg-red-500 text-white font-semibold rounded-3xl py-3 text-lg"

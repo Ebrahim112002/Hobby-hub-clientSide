@@ -1,10 +1,11 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useLoaderData, useNavigate } from 'react-router';
 import Groupcard from './Groupcard';
 
 const Viewgroup = () => {
   const navigate = useNavigate();
-  const groupdata = useLoaderData();
+  const initialdata = useLoaderData();
+  const [groupdata,setGroupdata] = useState(initialdata);
   console.log(groupdata);
 
   // Filter out expired groups
@@ -19,7 +20,11 @@ const Viewgroup = () => {
       <div className='grid lg:grid-cols-3 md:grid-cols-2 gap-6 p-8 items-center justify-center lg:ml-10'>
         {
           validGroups.slice(0, 6).map(group => (
-            <Groupcard key={group._id} group={group} />
+            <Groupcard
+            groupdata={groupdata}
+            setGroupdata = {setGroupdata}
+            key={group._id}
+             group={group} />
           ))
         }
       </div>

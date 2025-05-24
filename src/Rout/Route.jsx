@@ -10,6 +10,8 @@ import MyGroup from "../Groups/Groupsection/MyGroup";
 import Login from "../User/Login";
 import Register from "../User/Register";
 import PrivateRoute from "../Provider/PrivateRoute";
+import GroupDetails from "../Groups/Viewgroups/GroupDetails";
+import Updatecard from "../Groups/Viewgroups/Update/Updatecard";
  export const router = createBrowserRouter([
   {
     path: "/",
@@ -33,6 +35,7 @@ import PrivateRoute from "../Provider/PrivateRoute";
             },
             {
               path:"mygroup",
+              loader: ()=>fetch('http://localhost:3000/group'),
              element:<PrivateRoute> <MyGroup></MyGroup>  </PrivateRoute>
             },
             {
@@ -42,6 +45,16 @@ import PrivateRoute from "../Provider/PrivateRoute";
             {
               path:'register',
               Component:Register
+            },
+            {
+              path:'/groupdetails/:id',
+              loader: ({params})=> fetch(`http://localhost:3000/group/${params.id}`),
+              element:<GroupDetails></GroupDetails>
+            },
+            {
+               path:'/Updatedetails/:id',
+               loader: ({params})=> fetch(`http://localhost:3000/group/${params.id}`),
+              element:<Updatecard></Updatecard>
             }
 
     ]
