@@ -16,7 +16,7 @@ const Updatecard = () => {
         const updatedGroup = Object.fromEntries(formData.entries());
         console.log(updatedGroup)
 
-        fetch(`http://localhost:3000/group/${_id}`, {
+        fetch(`https://hobby-hub-server-lyart.vercel.app/group/${_id}`, {
             method: 'PUT',
             headers: {
                 'content-type': 'application/json'

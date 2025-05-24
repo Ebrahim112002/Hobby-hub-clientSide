@@ -17,7 +17,7 @@ const handleCreatingGroup =e=>{
 
 
     // send group data to the db
-    fetch('http://localhost:3000/group',{
+    fetch('https://hobby-hub-server-lyart.vercel.app/group',{
         method:'POST',
         headers:{
             'content-type':'application/json'

@@ -23,13 +23,13 @@ import Error from "../Error/Error";
             {
                 index:true,
                 path:"/",
-                loader: ()=>fetch('http://localhost:3000/group'),
+                loader: ()=>fetch('https://hobby-hub-server-lyart.vercel.app/group'),
                 Component:Home,
                
             },
             {
                 path:"allgroup",
-                loader: ()=>fetch('http://localhost:3000/group'),
+                loader: ()=>fetch('https://hobby-hub-server-lyart.vercel.app/group'),
                 Component:Allgroups
             },
             {
@@ -39,7 +39,7 @@ import Error from "../Error/Error";
             },
             {
               path:"mygroup",
-              loader: ()=>fetch('http://localhost:3000/group'),
+              loader: ()=>fetch('https://hobby-hub-server-lyart.vercel.app/group'),
              element:<PrivateRoute> <MyGroup></MyGroup>  </PrivateRoute>
             },
             {
@@ -52,12 +52,12 @@ import Error from "../Error/Error";
             },
             {
               path:'/groupdetails/:id',
-              loader: ({params})=> fetch(`http://localhost:3000/group/${params.id}`),
+              loader: ({params})=> fetch(`https://hobby-hub-server-lyart.vercel.app/group/${params.id}`),
               element:<GroupDetails></GroupDetails>
             },
             {
                path:'/Updatedetails/:id',
-               loader: ({params})=> fetch(`http://localhost:3000/group/${params.id}`),
+               loader: ({params})=> fetch(`https://hobby-hub-server-lyart.vercel.app/group/${params.id}`),
               element:<Updatecard></Updatecard>
             }
 

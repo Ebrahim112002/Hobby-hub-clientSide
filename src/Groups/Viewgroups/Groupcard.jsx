@@ -24,7 +24,7 @@ const Groupcard = ({ group, groupdata,setGroupdata}) => {
     }).then((result) => {
       console.log(result.isConfirmed)
       if (result.isConfirmed) {
-        fetch(`http://localhost:3000/group/${_id}`, {
+        fetch(`https://hobby-hub-server-lyart.vercel.app/group/${_id}`, {
           method: 'DELETE'
         }).then(res => res.json()).then(data => {
           if (data.deletedCount) {
