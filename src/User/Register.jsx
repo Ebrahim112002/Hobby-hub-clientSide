@@ -4,10 +4,12 @@ import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { Authcontext } from '../Provider/Authprovider';
 import { updateProfile } from 'firebase/auth';
-import { Link } from 'react-router';
+import { Link, useNavigate, useLocation } from 'react-router-dom'; // fixed import
 
 const Register = () => {
-    const { createUser, setUser, createUserWIthGoogle } = useContext(Authcontext);
+    const { createUser, createUserWIthGoogle } = useContext(Authcontext);
+    const navigate = useNavigate();
+    const location = useLocation();
 
     const [formData, setFormData] = useState({
         name: '',
@@ -48,12 +50,17 @@ const Register = () => {
                 updateProfile(user, {
                     displayName: name,
                     photoURL: photo,
-                }).then(() => {
-                    setUser(user);
-                    toast.success('Registration successful!');
-                }).catch((error) => {
-                    toast.error('Failed to update profile');
-                });
+                })
+                    .then(() => {
+                        toast.success('Registration successful!');
+                        // redirect after a short delay
+                        setTimeout(() => {
+                            navigate(location.state?.from?.pathname || '/');
+                        }, 1500);
+                    })
+                    .catch((error) => {
+                        toast.error('Failed to update profile: ' + error.message);
+                    });
             })
             .catch((error) => {
                 toast.error(error.message);
@@ -62,9 +69,12 @@ const Register = () => {
 
     const handleGoogleRegister = () => {
         createUserWIthGoogle()
-            .then((result) => {
-                const user =result.user;
+            .then(() => {
+                // No need to manually setUser here!
                 toast.success('Logged in with Google!');
+                setTimeout(() => {
+                    navigate(location.state?.from?.pathname || '/');
+                }, 1500);
             })
             .catch((error) => {
                 toast.error(error.message);
@@ -76,7 +86,6 @@ const Register = () => {
             className="min-h-screen bg-cover bg-center relative"
             style={{ backgroundImage: `url('https://i.ibb.co/7J86kp3g/1126005-5762.jpg')` }}
         >
-            
             <div className="absolute inset-0 bg-[#1E293B]/60"></div>
 
             <div className="relative z-10 flex items-center justify-center min-h-screen px-4">

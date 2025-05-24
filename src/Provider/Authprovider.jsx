@@ -16,10 +16,12 @@ const auth = getAuth(app);
 
 const Authprovider = ({ children }) => {
     const [user, setUser] = useState(null);
+    const [loading,setLoading]=useState(true);
 
     useEffect(() => {
         const unSubscribe = onAuthStateChanged(auth, currentUser => {
             setUser(currentUser);
+            setLoading(false);
         });
         return () => unSubscribe();
     }, []);
@@ -27,15 +29,17 @@ const Authprovider = ({ children }) => {
     const logout = () => signOut(auth);
 
     const createUser = (email, password) => {
-        return createUserWithEmailAndPassword(auth, email, password); // ✅ fixed parameter
+        setLoading(true)
+        return createUserWithEmailAndPassword(auth, email, password); 
     };
 
     const createUserWIthGoogle = () => {
         const provider = new GoogleAuthProvider();
-        return signInWithPopup(auth, provider); // ✅ added missing import
+        return signInWithPopup(auth, provider);
     };
 
     const signIn = (email, password) => {
+        setLoading(true);
         return signInWithEmailAndPassword(auth, email, password);
     };
 
@@ -45,7 +49,9 @@ const Authprovider = ({ children }) => {
         createUser,
         createUserWIthGoogle,
         signIn,
-        logout
+        logout,
+        loading,
+        setLoading,
     };
 
     return (

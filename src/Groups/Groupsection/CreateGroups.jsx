@@ -1,8 +1,10 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import Swal from 'sweetalert2';
+import { Authcontext } from '../../Provider/Authprovider';
 
 const CreateGroups = () => {
 
+  const {user} =useContext(Authcontext);
 
 const handleCreatingGroup =e=>{
     e.preventDefault();
@@ -136,6 +138,7 @@ const handleCreatingGroup =e=>{
             <div>
               <label className="block mb-2">User Name</label>
               <input
+              value={user?.displayName || ''}
                 type="text"
                 className="w-full p-2 rounded bg-gray-700 text-gray-400 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-[#3B82F6]"
               />
@@ -144,6 +147,7 @@ const handleCreatingGroup =e=>{
             <div>
               <label className="block mb-2">User Email</label>
               <input
+                 value={user?.email || ''}
                 type="email"
                 className="w-full p-2 rounded bg-gray-700 text-gray-400 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-[#3B82F6]"
               />
