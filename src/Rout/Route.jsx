@@ -12,16 +12,20 @@ import Register from "../User/Register";
 import PrivateRoute from "../Provider/PrivateRoute";
 import GroupDetails from "../Groups/Viewgroups/GroupDetails";
 import Updatecard from "../Groups/Viewgroups/Update/Updatecard";
+import Loading from "../Provider/Loading";
+import Error from "../Error/Error";
  export const router = createBrowserRouter([
   {
     path: "/",
     Component:Root,
+    errorElement:<Error></Error>,
     children: [
             {
                 index:true,
                 path:"/",
                 loader: ()=>fetch('http://localhost:3000/group'),
-                Component:Home
+                Component:Home,
+               
             },
             {
                 path:"allgroup",
