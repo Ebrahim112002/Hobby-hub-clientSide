@@ -102,6 +102,8 @@ const Navbar = () => {
                 />
               </div>
 
+
+
               <button
                 onClick={handleLogout}
                 className="btn btn-md border-none bg-[#9DA0DF] hover:bg-[#EDEBFD] rounded-2xl lg:px-8"
