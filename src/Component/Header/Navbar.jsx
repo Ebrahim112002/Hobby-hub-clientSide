@@ -1,5 +1,7 @@
-import React from 'react';
-import { NavLink, useLocation, useNavigate } from 'react-router';
+import React, { useContext } from 'react';
+import { NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { Authcontext } from '../../Provider/Authprovider';
+import Swal from 'sweetalert2';
 
 const Navbar = () => {
   const location = useLocation();
@@ -10,6 +12,29 @@ const Navbar = () => {
       ? "text-xl text-[#1E293B] rounded-2xl item-center bg-white p-2"
       : "p-2 text-xl";
   };
+
+  const { user, logout } = useContext(Authcontext);
+
+  const handleLogout = () => {
+  logout()
+    .then(() => {
+      Swal.fire({
+        icon: 'success',
+        title: 'Logged Out',
+        text: 'You have been signed out successfully!',
+        confirmButtonColor: '#6366F1'
+      });
+    })
+    .catch((error) => {
+      Swal.fire({
+        icon: 'error',
+        title: 'Oops...',
+        text: error.message || 'Something went wrong!',
+        confirmButtonColor: '#EF4444'
+      });
+    });
+};
+
 
   const links = (
     <>
@@ -30,7 +55,6 @@ const Navbar = () => {
               role="button"
               className="btn btn-ghost p-0 lg:hidden"
             >
-              {/* Image acting as dropdown toggle */}
               <img
                 src="https://i.ibb.co/M51KZDqK/chess.png"
                 alt="logo"
@@ -45,7 +69,6 @@ const Navbar = () => {
             </ul>
           </div>
 
-          {/* Always visible brand name/logo for large screens */}
           <div className="hidden lg:flex items-center ml-2">
             <img src="https://i.ibb.co/M51KZDqK/chess.png" alt="logo" className="size-16" />
             <a className="btn btn-ghost text-2xl">Hobby-hub</a>
@@ -59,40 +82,27 @@ const Navbar = () => {
         </div>
 
         <div className="navbar-end flex gap-6">
-          {/* <div>
-            <label className="flex cursor-pointer gap-2">
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="20"
-    height="20"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round">
-    <circle cx="12" cy="12" r="5" />
-    <path
-      d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4" />
-  </svg>
-  <input type="checkbox" value="synthwave" className="toggle theme-controller" />
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="20"
-    height="20"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round">
-    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-  </svg>
-</label>
-          </div> */}
-          <button onClick={()=>{ navigate('/login')}} className="btn btn-lg border-none bg-[#9DA0DF] hover:bg-[#EDEBFD] rounded-2xl px-8">
-            Log-in
-          </button>
+          {user ? (
+            <div className="flex items-center justify-center gap-4">
+              <div className="w-10 h-10 rounded-full overflow-hidden border-2 border-purple-600">
+                <img src={user.photoURL} alt="User" className="w-full h-full object-cover" />
+              </div>
+
+              <button
+                onClick={handleLogout}
+                className="btn btn-lg border-none bg-[#9DA0DF] hover:bg-[#EDEBFD] rounded-2xl px-8"
+              >
+                Log-out
+              </button>
+            </div>
+          ) : (
+            <button
+              onClick={() => { navigate('/login') }}
+              className="btn btn-lg border-none bg-[#9DA0DF] hover:bg-[#EDEBFD] rounded-2xl px-8"
+            >
+              Log-in
+            </button>
+          )}
         </div>
       </div>
     </div>

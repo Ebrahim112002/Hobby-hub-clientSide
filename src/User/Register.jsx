@@ -1,14 +1,18 @@
-import React, { useState } from 'react';
+import React, { useContext, useState } from 'react';
 import { FcGoogle } from 'react-icons/fc';
-import { Link } from 'react-router';
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import { Authcontext } from '../Provider/Authprovider';
+import { updateProfile } from 'firebase/auth';
+import { Link } from 'react-router';
 
 const Register = () => {
+    const { createUser, setUser, createUserWIthGoogle } = useContext(Authcontext);
+
     const [formData, setFormData] = useState({
         name: '',
         email: '',
-        photoURL: '',
+        photo: '',
         password: '',
     });
 
@@ -32,29 +36,53 @@ const Register = () => {
         return true;
     };
 
-    const handleSubmit = (e) => {
+    const handleRegister = (e) => {
         e.preventDefault();
-        if (!validatePassword(formData.password)) return;
+        const { name, email, photo, password } = formData;
 
-        console.log('User registered:', formData);
-        toast.success('Registration successful!');
+        if (!validatePassword(password)) return;
+
+        createUser(email, password)
+            .then((result) => {
+                const user = result.user;
+                updateProfile(user, {
+                    displayName: name,
+                    photoURL: photo,
+                }).then(() => {
+                    setUser(user);
+                    toast.success('Registration successful!');
+                }).catch((error) => {
+                    toast.error('Failed to update profile');
+                });
+            })
+            .catch((error) => {
+                toast.error(error.message);
+            });
+    };
+
+    const handleGoogleRegister = () => {
+        createUserWIthGoogle()
+            .then((result) => {
+                const user =result.user;
+                toast.success('Logged in with Google!');
+            })
+            .catch((error) => {
+                toast.error(error.message);
+            });
     };
 
     return (
         <div
             className="min-h-screen bg-cover bg-center relative"
-            style={{
-                backgroundImage: `url('https://i.ibb.co/7J86kp3g/1126005-5762.jpg')`,
-            }}
+            style={{ backgroundImage: `url('https://i.ibb.co/7J86kp3g/1126005-5762.jpg')` }}
         >
-            {/* Overlay */}
+            
             <div className="absolute inset-0 bg-[#1E293B]/60"></div>
 
-            {/* Register Form */}
             <div className="relative z-10 flex items-center justify-center min-h-screen px-4">
                 <div className="w-full max-w-md bg-[#1E293B] bg-opacity-90 p-8 rounded-lg shadow-lg text-[#F1F5F9] min-h-[550px]">
                     <h2 className="text-2xl font-bold mb-6 mt-6 text-center">Register</h2>
-                    <form onSubmit={handleSubmit} className="space-y-4">
+                    <form onSubmit={handleRegister} className="space-y-4">
                         <input
                             type="text"
                             name="name"
@@ -75,9 +103,9 @@ const Register = () => {
                         />
                         <input
                             type="text"
-                            name="photoURL"
+                            name="photo"
                             placeholder="Photo URL"
-                            value={formData.photoURL}
+                            value={formData.photo}
                             onChange={handleChange}
                             required
                             className="w-full p-2 rounded bg-[#0F172A] border border-[#3B82F6]/30 text-[#F1F5F9] focus:outline-none focus:ring-2 focus:ring-[#3B82F6]"
@@ -97,14 +125,16 @@ const Register = () => {
                         >
                             Register
                         </button>
-                        <button
-                            type="submit"
-                            className="w-full flex items-center justify-center font-medium gap-5 bg-[#3B82F6] hover:bg-[#2563EB] text-white py-2 rounded transition"
-                        >
-                            <FcGoogle className='size-8' />
-                            Continue with Google
-                        </button>
                     </form>
+
+                    <button
+                        onClick={handleGoogleRegister}
+                        className="w-full mt-4 flex items-center justify-center font-medium gap-5 bg-[#3B82F6] hover:bg-[#2563EB] text-white py-2 rounded transition"
+                    >
+                        <FcGoogle className="size-8" />
+                        Continue with Google
+                    </button>
+
                     <p className="mt-4 text-center text-sm">
                         Already have an account?{' '}
                         <Link to="/login" className="text-[#F59E0B] hover:underline">
