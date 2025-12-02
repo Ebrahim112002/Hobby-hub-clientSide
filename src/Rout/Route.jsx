@@ -53,12 +53,12 @@ import Error from "../Error/Error";
             {
               path:'/groupdetails/:id',
               loader: ({params})=> fetch(`https://hobby-hub-server-lyart.vercel.app/group/${params.id}`),
-              element:<GroupDetails></GroupDetails>
+              element:<PrivateRoute><GroupDetails></GroupDetails></PrivateRoute>
             },
             {
                path:'/Updatedetails/:id',
                loader: ({params})=> fetch(`https://hobby-hub-server-lyart.vercel.app/group/${params.id}`),
-              element:<Updatecard></Updatecard>
+              element:<PrivateRoute><Updatecard></Updatecard></PrivateRoute>
             }
 
     ]
